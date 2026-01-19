@@ -1,0 +1,26 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "Flutter Amazon Clone Server",
+  "keywords": [
+    "lul-prof",
+    "did",
+    "it"
+  ],
+  "license": "ISC",
+  "author": "israel mutua",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "http": "^0.0.1-security",
+    "mongoose": "^9.1.4",
+    "nodemon": "^3.1.11"
+  }
+}
