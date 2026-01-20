@@ -1,4 +1,5 @@
 import 'package:amazon_clone/constants/global_variables.dart';
+import 'package:amazon_clone/features/auth/services/auth_service.dart';
 import 'package:amazon_clone/widgets/custom_button.dart';
 import 'package:amazon_clone/widgets/custom_text_field.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +26,7 @@ class _AuthScreenState extends State<AuthScreen> {
   final TextEditingController _emailController=TextEditingController();
   final TextEditingController _passwordController=TextEditingController();
   final TextEditingController _nameController=TextEditingController();
+  final AuthService authService=AuthService();
 
   @override
   void dispose() {
@@ -32,6 +34,23 @@ class _AuthScreenState extends State<AuthScreen> {
     _passwordController.dispose();
     _nameController.dispose();
     super.dispose();
+  }
+
+  void signUpUser(){
+    authService.signUpUser(
+      context: context, 
+      email: _emailController.text, 
+      password: _passwordController.text, 
+      name: _nameController.text
+      );
+  }
+
+  void signInUser(){
+    authService.signInUser(
+      context: context, 
+      email: _emailController.text, 
+      password: _passwordController.text, 
+      );
   }
 
   @override  
@@ -109,7 +128,9 @@ class _AuthScreenState extends State<AuthScreen> {
                           CustomButton(
                             text: 'Sign Up', 
                             onTap: () {
-                              
+                              if(_signUpFormKey.currentState!.validate()){
+                                signUpUser();
+                              }
                             },
                           ),
                         ],
@@ -145,7 +166,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     padding: EdgeInsets.all(8.0),
                     color: GlobalVariables.backgroundColor,
                     child: Form(
-                      key: _signUpFormKey,
+                      key: _signInFormKey,
                       child: Column(
                         children: [
                           CustomTextField(
@@ -166,7 +187,9 @@ class _AuthScreenState extends State<AuthScreen> {
                           CustomButton(
                             text: 'Sign In', 
                             onTap: () {
-                              
+                              if(_signInFormKey.currentState!.validate()){
+                                signInUser();
+                              }
                             },
                           ),
                         ],

@@ -3,6 +3,8 @@ const express = require('express');
 
 const mongoose = require('mongoose');
 
+const cors = require('cors');
+
 require('dotenv').config();
 
 
@@ -10,8 +12,6 @@ require('dotenv').config();
 
 //file imports
 const authRouter=require("./routes/auth.js");
-
-
 
 
 
@@ -24,6 +24,7 @@ const MONGODB_URL =process.env.MONGODB_URL;
 const PORT = process.env.PORT || 3000;
 
 //middleware
+app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(authRouter);
@@ -50,6 +51,6 @@ app.get('/', (req, res) => {
 
 
 
-app.listen(PORT, () => {
+app.listen(PORT,"0.0.0.0",() => {
   console.log(`Server is running on port ${PORT}`);
 });
