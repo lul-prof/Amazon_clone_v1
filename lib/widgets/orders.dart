@@ -1,4 +1,3 @@
-import 'package:amazon_clone/constants/error_handling.dart';
 import 'package:amazon_clone/widgets/single_product.dart';
 import 'package:flutter/material.dart';
 

@@ -1,4 +1,5 @@
 import 'package:amazon_clone/constants/global_variables.dart';
+import 'package:amazon_clone/features/search/screens/search_screen.dart';
 import 'package:amazon_clone/widgets/address_box.dart';
 import 'package:amazon_clone/widgets/carousel_images.dart';
 import 'package:amazon_clone/widgets/deal_of_the_day.dart';
@@ -12,8 +13,16 @@ class HomeScreen extends StatefulWidget {
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
+TextEditingController _searchController=TextEditingController();
 
 class _HomeScreenState extends State<HomeScreen> {
+
+  void navigateToSearchScreen(String query){
+    Navigator.pushNamed(
+      context, SearchScreen.routeName,
+      arguments: query
+      );
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -36,14 +45,16 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Material(
                     borderRadius: BorderRadius.circular(7),
                     elevation: 1,
-                    child: TextField(
+                    child: TextFormField(
+                      controller: _searchController,
+                      onFieldSubmitted: navigateToSearchScreen,
                       decoration: InputDecoration(
                         prefixIcon: InkWell(
                           onTap: (){},
                           child: Padding(
                             padding: EdgeInsetsGeometry.only(left: 6),
                             child: IconButton(
-                              onPressed:(){} ,
+                              onPressed: () => navigateToSearchScreen(_searchController.text),
 
                               icon: Icon( Icons.search,
                             color: Colors.black,

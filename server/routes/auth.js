@@ -82,7 +82,7 @@ authRouter.post('/api/login',async(req,res)=>{
             });
         }
 
-        const token=jwt.sign({id:user._id},process.env.JWT_SECRET || "devlulprof254",{expiresIn:"1h"});
+        const token=jwt.sign({id:user._id},process.env.JWT_SECRET || "devlulprof254",{expiresIn:"3h"});
 
 
 

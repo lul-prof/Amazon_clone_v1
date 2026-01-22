@@ -4,10 +4,15 @@ import 'package:flutter/material.dart';
 class CustomButton extends StatelessWidget {
   final String text;
   final VoidCallback onTap;
+  final Color color;
+  final Color textColor;
+  
   const CustomButton({
     super.key,
     required this.text,
     required this.onTap,
+    this.color=GlobalVariables.secondaryColor,
+    this.textColor=Colors.white,
     });
 
   @override
@@ -15,14 +20,17 @@ class CustomButton extends StatelessWidget {
     return ElevatedButton(
       onPressed: onTap,
        style: ElevatedButton.styleFrom(
-        backgroundColor: GlobalVariables.secondaryColor,
+        backgroundColor: color,
         minimumSize: Size(double.infinity, 50.0),
         shape: BeveledRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(2)
         ),
         foregroundColor: Colors.white
        ),
-      child: Text(text),
+      child: Text(text,
+      style: TextStyle(
+        color: textColor
+      ),),
        );
   }
 }

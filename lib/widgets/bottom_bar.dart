@@ -1,8 +1,11 @@
 import 'package:amazon_clone/constants/global_variables.dart';
 import 'package:amazon_clone/features/account/screens/account_screen.dart';
+import 'package:amazon_clone/features/cart/screens/cart_screen.dart';
 import 'package:amazon_clone/features/home/screens/home_screen.dart';
+import 'package:amazon_clone/providers/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:badges/badges.dart' as badges;
+import 'package:provider/provider.dart';
 
 class BottomBar extends StatefulWidget {
   static const String routeName='/actual-home';
@@ -21,7 +24,7 @@ class _BottomBarState extends State<BottomBar> {
   List<Widget> pages=[
     HomeScreen(),
     AccountScreen(),
-    Center(child: Text('Cart'),),
+    CartScreen(),
 
   ];
 
@@ -34,6 +37,7 @@ class _BottomBarState extends State<BottomBar> {
 
   @override
   Widget build(BuildContext context) {
+    final userCartLen=Provider.of<UserProvider>(context,listen: false).user.cart.length;
     return Scaffold(
       body: pages[_page],
       bottomNavigationBar: BottomNavigationBar(
@@ -81,7 +85,7 @@ class _BottomBarState extends State<BottomBar> {
               ))
             ),
             child: badges.Badge(
-              badgeContent: Text('2'),
+              badgeContent: Text(userCartLen.toString()),
               badgeAnimation: badges.BadgeAnimation.rotation(
                 animationDuration: Duration(seconds: 1),
                 colorChangeAnimationDuration: Duration(seconds: 1),

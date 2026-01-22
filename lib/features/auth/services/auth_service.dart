@@ -2,8 +2,6 @@ import 'dart:convert';
 import 'package:amazon_clone/constants/error_handling.dart';
 import 'package:amazon_clone/constants/global_variables.dart';
 import 'package:amazon_clone/constants/utils.dart';
-import 'package:amazon_clone/widgets/bottom_bar.dart';
-import 'package:amazon_clone/features/home/screens/home_screen.dart';
 import 'package:amazon_clone/models/user_model.dart';
 import 'package:amazon_clone/providers/user_provider.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +27,8 @@ class AuthService{
         password: password, 
         address: '', 
         type: '', 
-        token: ''
+        token: '',
+        cart: []
         );
 
         http.Response response = await http.post(
@@ -140,5 +139,7 @@ void getUserData({
     }
   }
 
+
+  
 
 }
